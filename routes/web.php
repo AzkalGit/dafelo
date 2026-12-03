@@ -1,11 +1,18 @@
 <?php
 
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\VariantController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::get('/', HomeController::class)->name('home');
+
+Route::get('/menu', [VariantController::class, 'index'])->name('varian.index');
+Route::get('/menu/{variant}', [VariantController::class, 'show'])->name('varian.show');
+Route::get('/tentang', AboutController::class)->name('tentang');
+Route::get('/kontak', ContactController::class)->name('kontak');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

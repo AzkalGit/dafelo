@@ -1,0 +1,143 @@
+.detail-kembali {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    color: var(--hijau-tua);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.detail-judul {
+    margin: 0;
+    font-family: var(--font-judul);
+    color: var(--hijau-tua);
+}
+
+.detail-atas {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 2rem;
+}
+
+.detail-gambar {
+    display: block;
+    width: 100%;
+    height: 16rem;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.detail-gambar-kosong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--kuning-muda);
+    color: var(--hijau-tua);
+    font-family: var(--font-judul);
+    font-size: 5rem;
+    font-weight: 700;
+}
+
+.detail-rating {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--kuning-tua);
+}
+
+.detail-deskripsi {
+    margin: 0 0 1.25rem;
+    line-height: 1.6;
+}
+
+.harga-daftar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.harga-butir {
+    padding: 0.75rem;
+    text-align: center;
+    background: var(--kuning-100);
+    border: 1px solid var(--garis);
+    border-radius: 0.75rem;
+}
+
+.harga-ukuran {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--abu-500);
+}
+
+.harga-nilai {
+    display: block;
+    font-weight: 700;
+    color: var(--hijau-tua);
+}
+
+.ulasan-bagian {
+    padding-top: 2.5rem;
+}
+
+.ulasan-judul {
+    margin: 0 0 1rem;
+    font-family: var(--font-judul);
+    color: var(--hijau-tua);
+}
+
+.ulasan-ajakan {
+    margin: 0 0 1rem;
+}
+
+.ulasan-ajakan a {
+    color: var(--hijau-tua);
+    font-weight: 700;
+}
+
+.ulasan-kartu {
+    margin-bottom: 0.9rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 0.9rem;
+}
+
+.ulasan-kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+}
+
+.ulasan-nama {
+    color: var(--abu-800);
+}
+
+.ulasan-bintang {
+    color: var(--kuning-tua);
+}
+
+.ulasan-tanggal {
+    font-size: 0.85rem;
+    color: var(--abu-500);
+}
+
+.ulasan-isi {
+    margin: 0.6rem 0 0;
+    line-height: 1.6;
+}
+
+.kosong {
+    color: var(--abu-500);
+}
+
+@media (min-width: 768px) {
+    .detail-atas {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+    .detail-gambar {
+        height: 22rem;
+    }
+}

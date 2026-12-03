@@ -1,0 +1,62 @@
+.kontak-judul {
+    margin: 0;
+    font-family: var(--font-judul);
+    font-size: 1.75rem;
+    color: var(--hijau-tua);
+}
+
+.kontak-bagian {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.kontak-catatan {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--kuning-100);
+    border-left: 4px solid var(--kuning);
+    border-radius: 0.25rem;
+    color: var(--abu-800);
+    font-size: 0.9rem;
+}
+
+.kontak-daftar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.kontak-butir {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-top: 4px solid var(--hijau);
+    border-radius: 0.5rem;
+}
+
+.kontak-label {
+    font-family: var(--font-judul);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--abu-500);
+}
+
+.kontak-nilai {
+    font-size: 1.05rem;
+    color: var(--teks);
+}
+
+@media (min-width: 768px) {
+    .kontak-judul {
+        font-size: 2.25rem;
+    }
+
+    .kontak-daftar {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}

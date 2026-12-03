@@ -1,0 +1,92 @@
+.judul-halaman {
+    margin: 0;
+    font-family: var(--font-judul);
+    color: var(--hijau-tua);
+}
+
+.keterangan-halaman {
+    margin: 0.25rem 0 0;
+    color: var(--abu-500);
+}
+
+.bagian-menu {
+    padding-top: 2rem;
+}
+
+.grid-varian {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1.25rem;
+}
+
+.kartu-varian {
+    display: block;
+    overflow: hidden;
+    background: #fff;
+    color: var(--teks);
+    text-decoration: none;
+    border: 1px solid var(--garis);
+    border-radius: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kartu-varian:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.kartu-gambar {
+    display: block;
+    width: 100%;
+    height: 11rem;
+    object-fit: cover;
+}
+
+.kartu-gambar-kosong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--kuning-muda);
+    color: var(--hijau-tua);
+    font-family: var(--font-judul);
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+.kartu-isi {
+    padding: 1rem;
+}
+
+.kartu-nama {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-judul);
+    font-size: 1.15rem;
+    color: var(--hijau-tua);
+}
+
+.kartu-rating {
+    margin: 0 0 0.35rem;
+    font-weight: 700;
+    color: var(--kuning-tua);
+}
+
+.kartu-harga {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--abu-500);
+}
+
+.kosong {
+    padding: 2rem 0;
+    color: var(--abu-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kartu-varian {
+        transition: none;
+    }
+
+    .kartu-varian:hover {
+        transform: none;
+    }
+}

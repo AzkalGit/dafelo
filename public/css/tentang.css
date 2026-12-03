@@ -1,0 +1,58 @@
+.tentang-judul {
+    margin: 0;
+    font-family: var(--font-judul);
+    color: var(--hijau-tua);
+}
+
+.tentang-bagian {
+    padding-top: 2rem;
+}
+
+.tentang-catatan {
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+    background: var(--kuning-100);
+    border: 1px solid var(--garis);
+    border-radius: 999px;
+}
+
+.tentang-subjudul {
+    margin: 1.5rem 0 0.6rem;
+    font-family: var(--font-judul);
+    color: var(--hijau-tua);
+}
+
+.tentang-teks {
+    max-width: 42rem;
+    line-height: 1.7;
+}
+
+.swot-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.swot-kotak {
+    padding: 1rem 1.25rem;
+    background: var(--hijau-100);
+    border: 1px solid var(--hijau-muda);
+    border-radius: 0.9rem;
+}
+
+.swot-judul {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-judul);
+    color: var(--hijau-tua);
+}
+
+.swot-teks {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .swot-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
