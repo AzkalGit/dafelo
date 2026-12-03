@@ -1,6 +1,7 @@
 <x-app-layout>
     <x-slot name="head">
         <link rel="stylesheet" href="{{ asset('css/detail.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/ulasan.css') }}">
     </x-slot>
 
     <x-slot name="header">
@@ -37,11 +38,34 @@
     <section class="ulasan-bagian wadah">
         <h2 class="ulasan-judul">Ulasan ({{ $ulasan->count() }})</h2>
 
+        @if (session('status'))
+            <p class="ulasan-notif">{{ session('status') }}</p>
+        @endif
+
         @guest
             <p class="ulasan-ajakan">
                 <a href="{{ route('login') }}">Masuk untuk menulis ulasan</a>
             </p>
         @endguest
+
+        @auth
+            @if ($bisaMenulis)
+                <div class="form-ulasan-kotak">
+                    <h3 class="form-judul">Tulis ulasanmu</h3>
+                    @include('reviews._form', [
+                        'aksi' => route('ulasan.store', $variant),
+                        'metode' => 'POST',
+                        'nilai' => 0,
+                        'komentar' => '',
+                        'tombol' => 'Kirim ulasan',
+                    ])
+                </div>
+            @elseif ($ulasanSaya)
+                <p class="ulasan-ajakan">
+                    Kamu sudah mengulas varian ini. <a href="{{ route('ulasan.mine') }}">Lihat Ulasan Saya</a>
+                </p>
+            @endif
+        @endauth
 
         @forelse ($ulasan as $item)
             <article class="ulasan-kartu">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Review;
 use App\Models\Variant;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class VariantController extends Controller
@@ -15,7 +16,7 @@ class VariantController extends Controller
         return view('variants.index', compact('varians'));
     }
 
-    public function show(Variant $variant): View
+    public function show(Request $request, Variant $variant): View
     {
         abort_unless($variant->status === Variant::STATUS_AKTIF, 404);
 
@@ -25,6 +26,12 @@ class VariantController extends Controller
             ->latest()
             ->get();
 
-        return view('variants.show', compact('variant', 'ulasan'));
+        $user = $request->user();
+        $ulasanSaya = $user
+            ? $variant->reviews()->where('user_id', $user->id)->first()
+            : null;
+        $bisaMenulis = $user !== null && ! $user->isAdmin() && $ulasanSaya === null;
+
+        return view('variants.show', compact('variant', 'ulasan', 'ulasanSaya', 'bisaMenulis'));
     }
 }

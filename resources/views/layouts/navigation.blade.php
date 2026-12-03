@@ -5,6 +5,9 @@
         ['Tentang', 'tentang', 'tentang'],
         ['Kontak', 'kontak', 'kontak'],
     ];
+    if (auth()->check() && ! auth()->user()->isAdmin()) {
+        $menu[] = ['Ulasan Saya', 'ulasan.mine', 'ulasan.*'];
+    }
     $menu = array_filter($menu, fn ($butir) => Route::has($butir[1]));
 @endphp
 
