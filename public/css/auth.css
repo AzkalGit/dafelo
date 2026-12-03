@@ -1,0 +1,156 @@
+.halaman-auth {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--kuning-muda);
+    color: var(--teks);
+    font-family: var(--font-isi);
+}
+
+.auth-bungkus {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--hijau-tua);
+}
+
+.auth-kartu {
+    width: 100%;
+    padding: 24px 20px;
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.auth-judul {
+    margin: 0 0 4px;
+    font-family: var(--font-judul);
+    font-size: 1.5rem;
+    color: var(--hijau-tua);
+}
+
+.auth-sub {
+    margin: 0 0 20px;
+    font-size: 0.95rem;
+    color: var(--abu-500);
+}
+
+.auth-grup {
+    margin-bottom: 16px;
+}
+
+.auth-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--abu-800);
+}
+
+.auth-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--teks);
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.auth-input:focus {
+    outline: 2px solid var(--hijau);
+    outline-offset: 1px;
+    border-color: var(--hijau);
+}
+
+.auth-input-galat {
+    border-color: #b91c1c;
+}
+
+.auth-galat {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    color: #b91c1c;
+}
+
+.auth-notif {
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--hijau-100);
+    color: var(--hijau-tua);
+    font-size: 0.9rem;
+}
+
+.auth-ingat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: var(--abu-800);
+}
+
+.auth-ingat input {
+    accent-color: var(--hijau);
+}
+
+.auth-aksi {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-tombol {
+    width: 100%;
+    cursor: pointer;
+    text-align: center;
+}
+
+.auth-tautan {
+    font-size: 0.9rem;
+    color: var(--hijau-tua);
+    text-decoration: underline;
+}
+
+.auth-bawah {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--abu-500);
+}
+
+.auth-kembali {
+    font-size: 0.9rem;
+    color: var(--abu-500);
+    text-decoration: none;
+}
+
+.auth-kembali:hover {
+    color: var(--hijau-tua);
+}
+
+@media (min-width: 480px) {
+    .auth-kartu {
+        padding: 32px;
+    }
+
+    .auth-judul {
+        font-size: 1.75rem;
+    }
+}

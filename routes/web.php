@@ -15,10 +15,6 @@ Route::get('/menu/{variant}', [VariantController::class, 'show'])->name('varian.
 Route::get('/tentang', AboutController::class)->name('tentang');
 Route::get('/kontak', ContactController::class)->name('kontak');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
     Route::post('/menu/{variant}/ulasan', [ReviewController::class, 'store'])->name('ulasan.store');
     Route::get('/ulasan-saya', [ReviewController::class, 'mine'])->name('ulasan.mine');
