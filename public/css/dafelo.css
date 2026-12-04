@@ -148,11 +148,38 @@ body.halaman {
     justify-content: center;
     width: 2.25rem;
     height: 2.25rem;
-    background: var(--kuning);
+    background: #fff;
+    border: 2px solid var(--kuning-emas);
     color: var(--hijau-tua);
     font-family: var(--font-judul);
     font-weight: 700;
     border-radius: 0.6rem;
+}
+
+.logo-mangga {
+    display: block;
+    width: 1.7rem;
+    height: 1.7rem;
+}
+
+.mangga-kuning {
+    fill: #fbc34f;
+}
+
+.mangga-oranye {
+    fill: #faaa3e;
+}
+
+.mangga-kilau {
+    fill: #fcd687;
+}
+
+.mangga-daun {
+    fill: #71bd2e;
+}
+
+.mangga-daun-gelap {
+    fill: #59a61c;
 }
 
 .logo-nama {

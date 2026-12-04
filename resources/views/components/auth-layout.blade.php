@@ -18,7 +18,7 @@
     <body class="halaman-auth">
         <div class="auth-bungkus">
             <a href="{{ route('home') }}" class="auth-logo">
-                <span class="logo-kotak">D</span>
+                <span class="logo-kotak"><x-logo-mangga /></span>
                 <span class="logo-nama">Dafélo</span>
             </a>
 

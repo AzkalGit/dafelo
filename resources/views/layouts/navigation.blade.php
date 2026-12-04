@@ -17,7 +17,7 @@
 <nav class="navbar" x-data="{ buka: false }">
     <div class="navbar-isi wadah">
         <a href="{{ route('home') }}" class="logo-navbar">
-            <span class="logo-kotak">D</span>
+            <span class="logo-kotak"><x-logo-mangga /></span>
             <span class="logo-nama">Dafélo</span>
         </a>
 

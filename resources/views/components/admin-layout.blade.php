@@ -19,7 +19,7 @@
         <header class="admin-bar">
             <div class="admin-bar-isi wadah">
                 <a href="{{ route('admin.dashboard') }}" class="logo-navbar">
-                    <span class="logo-kotak">D</span>
+                    <span class="logo-kotak"><x-logo-mangga /></span>
                     <span class="logo-nama">Dafélo Admin</span>
                 </a>
 
