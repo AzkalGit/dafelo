@@ -1,13 +1,14 @@
 :root {
-    --kuning: #f5b82e;
+    --kuning: #ffc400;
+    --kuning-emas: #e3b02b;
     --kuning-tua: #d9930a;
-    --kuning-muda: #ffe9a8;
+    --kuning-muda: #ffeba0;
     --kuning-100: #fff6d6;
-    --hijau: #3d9a45;
-    --hijau-tua: #1f5c2b;
+    --hijau: #159447;
+    --hijau-tua: #07552d;
     --hijau-muda: #d9f0d6;
     --hijau-100: #eef8ec;
-    --latar: #fffdf6;
+    --latar: #fffdf3;
     --garis: #efe3b8;
     --abu-500: #6b6b5e;
     --abu-800: #2f2f27;
@@ -124,7 +125,7 @@ body.halaman {
     top: 0;
     z-index: 50;
     background: #fff;
-    border-bottom: 3px solid var(--kuning);
+    border-bottom: 3px solid var(--kuning-emas);
 }
 
 .navbar-isi {

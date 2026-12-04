@@ -1,12 +1,12 @@
 .hero {
-    --hero-gelap: #123d1c;
-    --hero-sedang: #1f5c2b;
+    --hero-gelap: #07552d;
+    --hero-sedang: #0b6f38;
     position: relative;
     overflow: hidden;
     padding: 4rem 0 6rem;
     background:
-        radial-gradient(circle at 85% 20%, rgba(245, 184, 46, 0.28), transparent 45%),
-        linear-gradient(135deg, var(--hero-gelap), var(--hero-sedang) 60%, var(--hijau));
+        radial-gradient(circle at 85% 20%, rgba(255, 196, 0, 0.2), transparent 45%),
+        linear-gradient(135deg, var(--hero-gelap), var(--hero-sedang) 65%, var(--hijau));
 }
 
 .hero::after {
@@ -98,7 +98,7 @@
 .hero-bingkai {
     padding: 0.6rem;
     background: #fff;
-    border: 3px solid var(--kuning);
+    border: 3px solid var(--kuning-emas);
     border-radius: 1.75rem;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
@@ -152,7 +152,7 @@
     position: absolute;
     z-index: 2;
     background: #fff;
-    border: 2px solid var(--kuning);
+    border: 2px solid var(--kuning-emas);
     border-radius: 1rem;
     box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
 }
