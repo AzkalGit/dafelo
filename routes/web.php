@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\VariantController as AdminVariantController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
@@ -38,6 +39,9 @@ Route::middleware(['auth', 'can:viewAny,'.Variant::class])
         Route::resource('varian', AdminVariantController::class)
             ->parameters(['varian' => 'variant'])
             ->except('show');
+        Route::get('ulasan', [AdminReviewController::class, 'index'])->name('ulasan.index');
+        Route::patch('ulasan/{review}/status', [AdminReviewController::class, 'status'])->name('ulasan.status');
+        Route::delete('ulasan/{review}', [AdminReviewController::class, 'destroy'])->name('ulasan.destroy');
     });
 
 require __DIR__.'/auth.php';

@@ -13,6 +13,16 @@ class ReviewPolicy
         return ! $user->isAdmin();
     }
 
+    public function viewAny(User $user): bool
+    {
+        return $user->isAdmin();
+    }
+
+    public function moderate(User $user, Review $review): bool
+    {
+        return $user->isAdmin();
+    }
+
     public function update(User $user, Review $review): Response
     {
         return $this->milikSendiri($user, $review);

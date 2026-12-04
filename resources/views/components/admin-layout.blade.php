@@ -26,6 +26,7 @@
                 <nav class="admin-menu" aria-label="Menu admin">
                     <a href="{{ route('admin.dashboard') }}" class="navbar-tautan {{ request()->routeIs('admin.dashboard') ? 'aktif' : '' }}">Dashboard</a>
                     <a href="{{ route('admin.varian.index') }}" class="navbar-tautan {{ request()->routeIs('admin.varian.*') ? 'aktif' : '' }}">Varian</a>
+                    <a href="{{ route('admin.ulasan.index') }}" class="navbar-tautan {{ request()->routeIs('admin.ulasan.*') ? 'aktif' : '' }}">Ulasan</a>
                     <a href="{{ route('home') }}" class="navbar-tautan">Lihat situs</a>
                 </nav>
 

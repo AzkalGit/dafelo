@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 #[Fillable(['user_id', 'variant_id', 'rating', 'comment'])]
 class Review extends Model
@@ -49,5 +50,10 @@ class Review extends Model
     public function tanggalLabel(): string
     {
         return $this->created_at->locale('id')->translatedFormat('j F Y');
+    }
+
+    public function komentarRingkas(int $batas = 100): string
+    {
+        return Str::limit($this->comment, $batas);
     }
 }

@@ -8,6 +8,9 @@
     if (auth()->check() && ! auth()->user()->isAdmin()) {
         $menu[] = ['Ulasan Saya', 'ulasan.mine', 'ulasan.*'];
     }
+    if (auth()->check() && auth()->user()->isAdmin()) {
+        $menu[] = ['Panel Admin', 'admin.dashboard', 'admin.*'];
+    }
     $menu = array_filter($menu, fn ($butir) => Route::has($butir[1]));
 @endphp
 
