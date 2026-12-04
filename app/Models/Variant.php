@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['name', 'slug', 'description', 'image', 'price_s', 'price_m', 'price_l', 'status'])]
+#[Fillable(['name', 'slug', 'description', 'image', 'image_pouch', 'image_small', 'price_s', 'price_m', 'price_l', 'status'])]
 class Variant extends Model
 {
     /** @use HasFactory<VariantFactory> */
@@ -18,6 +18,13 @@ class Variant extends Model
     public const STATUS_AKTIF = 'aktif';
 
     public const STATUS_NONAKTIF = 'nonaktif';
+
+    /** Kemasan P, S, L: kolom harga dan kolom gambarnya. Ubah pemetaan di sini saja. */
+    public const KEMASAN = [
+        'P' => ['harga' => 'price_s', 'gambar' => 'image_pouch'],
+        'S' => ['harga' => 'price_m', 'gambar' => 'image_small'],
+        'L' => ['harga' => 'price_l', 'gambar' => 'image'],
+    ];
 
     protected function casts(): array
     {
@@ -45,7 +52,7 @@ class Variant extends Model
         return $query->where('status', self::STATUS_AKTIF);
     }
 
-    /** $ukuran: 's', 'm', atau 'l'. */
+    /** $ukuran: kolom harga 's', 'm', atau 'l'. */
     public function hargaLabel(string $ukuran): string
     {
         $harga = $this->{'price_'.strtolower($ukuran)};
@@ -55,6 +62,12 @@ class Variant extends Model
             : 'Rp '.number_format($harga, 0, ',', '.');
     }
 
+    /** $kemasan: 'P', 'S', atau 'L'. */
+    public function hargaKemasan(string $kemasan): string
+    {
+        return $this->hargaLabel(substr(self::KEMASAN[strtoupper($kemasan)]['harga'], -1));
+    }
+
     public function ratingLabel(): string
     {
         return (int) $this->reviews_count === 0
@@ -62,12 +75,15 @@ class Variant extends Model
             : number_format((float) $this->rating, 1, ',', '.');
     }
 
-    public function imageUrl(): ?string
+    /** $kemasan: 'P', 'S', atau 'L' (bawaan L = gambar utama). */
+    public function imageUrl(string $kemasan = 'L'): ?string
     {
-        return $this->image ? asset('storage/'.$this->image) : null;
+        $kolom = self::KEMASAN[strtoupper($kemasan)]['gambar'] ?? 'image';
+        $path = $this->{$kolom};
+
+        return $path ? asset('storage/'.$path) : null;
     }
 
-    /** Rata-rata dan jumlah hanya dari ulasan berstatus tampil. */
     /** Rata-rata dan jumlah hanya dari ulasan berstatus tampil. */
     public function hitungUlangRating(): void
     {
