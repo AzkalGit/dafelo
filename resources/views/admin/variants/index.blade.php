@@ -40,10 +40,9 @@
                                 </td>
                                 <td>
                                     <ul class="daftar-harga">
-                                        <li>S: {{ $varian->hargaLabel('s') }}</li>
-                                        <li>M: {{ $varian->hargaLabel('m') }}</li>
-                                        <li>L: {{ $varian->hargaLabel('l') }}</li>
-                                    </ul>
+                                    <li>P: {{ $varian->hargaKemasan('P') }}</li>
+                                    <li>S: {{ $varian->hargaKemasan('S') }}</li>
+                                    <li>L: {{ $varian->hargaKemasan('L') }}</li>                                    </ul>
                                 </td>
                                 <td>
                                     {{ $varian->ratingLabel() }}

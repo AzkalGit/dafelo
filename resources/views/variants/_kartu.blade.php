@@ -9,6 +9,6 @@
         <p class="kartu-rating">
             @if ($variant->reviews_count > 0)&#9733; @endif{{ $variant->ratingLabel() }}
         </p>
-        <p class="kartu-harga">Ukuran S: {{ $variant->hargaLabel('s') }}</p>
+        <p class="kartu-harga">{{ $variant->hargaMulaiLabel() }}</p>
     </div>
 </a>

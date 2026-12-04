@@ -11,12 +11,23 @@
         </div>
     </x-slot>
 
-    <section class="detail-atas wadah">
-        @if ($variant->imageUrl())
-            <img src="{{ $variant->imageUrl() }}" alt="{{ $variant->name }}" class="detail-gambar">
-        @else
-            <div class="detail-gambar detail-gambar-kosong">{{ mb_substr($variant->name, 0, 1) }}</div>
-        @endif
+    @php
+        $gambarKemasan = collect(array_keys(\App\Models\Variant::KEMASAN))
+            ->mapWithKeys(fn ($kode) => [$kode => $variant->imageUrl($kode) ?? $variant->imageUrl()]);
+    @endphp
+
+    <section class="detail-atas wadah" x-data="{ kemasan: 'L' }">
+        <div class="detail-galeri">
+            @foreach ($gambarKemasan as $kode => $url)
+                @if ($url)
+                    <img x-show="kemasan === '{{ $kode }}'" x-cloak src="{{ $url }}" alt="{{ $variant->name }} kemasan {{ $kode }}" class="detail-gambar">
+                @endif
+            @endforeach
+
+            @if ($gambarKemasan->filter()->isEmpty())
+                <div class="detail-gambar detail-gambar-kosong">{{ mb_substr($variant->name, 0, 1) }}</div>
+            @endif
+        </div>
 
         <div class="detail-info">
             <p class="detail-rating">
@@ -24,12 +35,16 @@
             </p>
             <p class="detail-deskripsi">{{ $variant->description ?: 'Deskripsi belum tersedia.' }}</p>
 
-            <div class="harga-daftar">
-                @foreach (['s' => 'Small', 'm' => 'Medium', 'l' => 'Large'] as $kode => $nama)
-                    <div class="harga-butir">
-                        <span class="harga-ukuran">{{ $nama }}</span>
-                        <span class="harga-nilai">{{ $variant->hargaLabel($kode) }}</span>
-                    </div>
+            <p class="harga-petunjuk">Pilih kemasan:</p>
+            <div class="harga-daftar" role="group" aria-label="Pilih kemasan">
+                @foreach (array_keys(\App\Models\Variant::KEMASAN) as $kode)
+                    <button type="button" class="harga-butir"
+                            :class="{ 'harga-butir-aktif': kemasan === '{{ $kode }}' }"
+                            :aria-pressed="(kemasan === '{{ $kode }}').toString()"
+                            @click="kemasan = '{{ $kode }}'">
+                        <span class="harga-ukuran">{{ $kode }}</span>
+                        <span class="harga-nilai">{{ $variant->hargaKemasan($kode) }}</span>
+                    </button>
                 @endforeach
             </div>
         </div>

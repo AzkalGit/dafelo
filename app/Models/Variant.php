@@ -68,6 +68,26 @@ class Variant extends Model
         return $this->hargaLabel(substr(self::KEMASAN[strtoupper($kemasan)]['harga'], -1));
     }
 
+    /** Harga terendah yang terisi (null bila semua kosong). */
+    public function hargaMulai(): ?int
+    {
+        $harga = array_filter(
+            [$this->price_s, $this->price_m, $this->price_l],
+            fn ($h) => $h !== null
+        );
+
+        return $harga === [] ? null : min($harga);
+    }
+
+    public function hargaMulaiLabel(): string
+    {
+        $harga = $this->hargaMulai();
+
+        return $harga === null
+            ? 'Harga belum tersedia'
+            : 'Mulai dari Rp '.number_format($harga, 0, ',', '.');
+    }
+
     public function ratingLabel(): string
     {
         return (int) $this->reviews_count === 0

@@ -56,11 +56,45 @@
 }
 
 .harga-butir {
+    width: 100%;
     padding: 0.75rem;
+    font: inherit;
     text-align: center;
+    cursor: pointer;
     background: var(--kuning-100);
-    border: 1px solid var(--garis);
+    border: 2px solid var(--garis);
     border-radius: 0.75rem;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.harga-butir:hover {
+    border-color: var(--hijau-tua);
+}
+
+.harga-butir:focus-visible {
+    outline: 3px solid var(--hijau-tua);
+    outline-offset: 2px;
+}
+
+.harga-butir-aktif {
+    background: #fff;
+    border-color: var(--hijau-tua);
+}
+
+.harga-petunjuk {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    color: var(--abu-500);
+}
+
+.detail-galeri {
+    min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .harga-butir {
+        transition: none;
+    }
 }
 
 .harga-ukuran {
