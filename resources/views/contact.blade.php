@@ -10,7 +10,7 @@
     </x-slot>
 
     <section class="kontak-bagian wadah">
-        <p class="kontak-catatan">Data kontak asli belum diisi.</p>
+        <p class="catatan-contoh">Data kontak asli belum diisi.</p>
 
         <div class="kontak-daftar">
             <div class="kontak-butir">

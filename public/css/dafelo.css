@@ -51,6 +51,35 @@ body.halaman {
     padding: 1.25rem 0;
 }
 
+.header-halaman .wadah {
+    padding: 0;
+}
+
+.judul-halaman,
+.tentang-judul,
+.kontak-judul {
+    font-size: 1.75rem;
+}
+
+.catatan-contoh {
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    color: var(--abu-800);
+    background: var(--kuning-100);
+    border: 1px solid var(--garis);
+    border-radius: 1rem;
+}
+
+@media (min-width: 768px) {
+    .judul-halaman,
+    .tentang-judul,
+    .kontak-judul {
+        font-size: 2.25rem;
+    }
+}
+
 /* ---------- Tombol ---------- */
 
 .tombol-utama {

@@ -8,16 +8,6 @@
     padding-top: 2rem;
 }
 
-.tentang-catatan {
-    display: inline-block;
-    margin: 0 0 1.5rem;
-    padding: 0.4rem 0.9rem;
-    font-size: 0.9rem;
-    background: var(--kuning-100);
-    border: 1px solid var(--garis);
-    border-radius: 999px;
-}
-
 .tentang-subjudul {
     margin: 1.5rem 0 0.6rem;
     font-family: var(--font-judul);
@@ -27,6 +17,17 @@
 .tentang-teks {
     max-width: 42rem;
     line-height: 1.7;
+}
+
+.langkah-daftar {
+    max-width: 42rem;
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+}
+
+.langkah-butir {
+    margin-bottom: 0.5rem;
 }
 
 .swot-grid {

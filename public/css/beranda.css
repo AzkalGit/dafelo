@@ -1,28 +1,56 @@
 .hero {
-    padding: 4rem 0;
-    background: linear-gradient(135deg, var(--kuning-100), var(--hijau-100));
+    --hero-gelap: #123d1c;
+    --hero-sedang: #1f5c2b;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 0 6rem;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(245, 184, 46, 0.28), transparent 45%),
+        linear-gradient(135deg, var(--hero-gelap), var(--hero-sedang) 60%, var(--hijau));
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    bottom: -1px;
+    width: 120%;
+    height: 4rem;
+    background: var(--latar);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.hero-isi {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 2rem;
+    align-items: center;
 }
 
 .hero-kecil {
     margin: 0 0 0.5rem;
-    color: var(--hijau);
+    color: var(--kuning);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
 }
 
 .hero-judul {
+    display: inline-block;
     margin: 0;
+    padding-bottom: 0.25rem;
     font-family: var(--font-judul);
     font-size: 2.75rem;
-    color: var(--hijau-tua);
+    color: var(--kuning);
+    border-bottom: 4px solid var(--kuning-tua);
 }
 
 .hero-teks {
     max-width: 32rem;
-    margin: 0.75rem 0 1.5rem;
+    margin: 0.9rem 0 1.5rem;
     font-size: 1.1rem;
-    color: var(--abu-500);
+    color: var(--hijau-muda);
 }
 
 .hero-aksi {
@@ -31,13 +59,153 @@
     gap: 0.75rem;
 }
 
-.tombol-tautan {
+.tombol-kuning,
+.tombol-terang {
     display: inline-block;
+    padding: 0.55rem 1.25rem;
+    font-weight: 700;
     text-decoration: none;
+    border-radius: 999px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.tombol-kuning {
+    background: var(--kuning);
+    color: var(--hijau-tua);
+    border: 2px solid var(--kuning);
+}
+
+.tombol-kuning:hover {
+    background: var(--kuning-muda);
+    border-color: var(--kuning-muda);
+    transform: translateY(-1px);
+}
+
+.tombol-terang {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.tombol-terang:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.hero-visual {
+    display: none;
+}
+
+.hero-bingkai {
+    padding: 0.6rem;
+    background: #fff;
+    border: 3px solid var(--kuning);
+    border-radius: 1.75rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hero-gambar {
+    display: block;
+    width: 100%;
+    height: 19rem;
+    object-fit: cover;
+    border-radius: 1.25rem;
+}
+
+.hero-kosong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 19rem;
+    background: var(--kuning-muda);
+    color: var(--hijau-tua);
+    font-family: var(--font-judul);
+    font-size: 4rem;
+    font-weight: 700;
+    border-radius: 1.25rem;
+}
+
+.hero-keterangan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.5rem 0.25rem;
+}
+
+.hero-nama {
+    font-family: var(--font-judul);
+    font-weight: 700;
+    color: var(--hijau-tua);
+}
+
+.hero-rating {
+    padding: 0.2rem 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--hijau-tua);
+    background: var(--kuning-muda);
+    border-radius: 999px;
+}
+
+.hero-ulasan,
+.hero-statistik {
+    position: absolute;
+    z-index: 2;
+    background: #fff;
+    border: 2px solid var(--kuning);
+    border-radius: 1rem;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+}
+
+.hero-ulasan {
+    top: -1.5rem;
+    right: -1.25rem;
+    width: 15.5rem;
+    padding: 0.8rem 1rem;
+}
+
+.hero-ulasan-bintang {
+    margin: 0 0 0.2rem;
+    color: var(--kuning-tua);
+    letter-spacing: 0.1em;
+}
+
+.hero-ulasan-teks {
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--teks);
+}
+
+.hero-ulasan-nama {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--abu-500);
+}
+
+.hero-statistik {
+    left: -1.5rem;
+    bottom: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0.7rem 1rem;
+}
+
+.hero-statistik-angka {
+    font-family: var(--font-judul);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--hijau-tua);
+}
+
+.hero-statistik-label {
+    font-size: 0.78rem;
+    color: var(--abu-500);
 }
 
 .bagian-unggulan {
-    padding-top: 2.5rem;
+    padding-top: 1rem;
 }
 
 .bagian-judul {
@@ -51,12 +219,70 @@
     color: var(--abu-500);
 }
 
+@keyframes melayang {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
 @media (min-width: 768px) {
     .hero {
-        padding: 6rem 0;
+        padding: 6rem 0 8rem;
+    }
+
+    .hero::after {
+        height: 5rem;
+    }
+
+    .hero-isi {
+        grid-template-columns: 1.1fr 1fr;
     }
 
     .hero-judul {
         font-size: 4rem;
+    }
+
+    .hero-visual {
+        position: relative;
+        display: block;
+        perspective: 1000px;
+    }
+
+    .hero-bingkai {
+        transform: rotate(-2deg);
+        transition: transform 0.4s ease;
+    }
+
+    .hero-visual:hover .hero-bingkai {
+        transform: rotateY(-8deg) rotateX(5deg);
+    }
+
+    .hero-ulasan {
+        animation: melayang 5s ease-in-out infinite;
+    }
+
+    .hero-statistik {
+        animation: melayang 6s ease-in-out infinite reverse;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bingkai,
+    .tombol-kuning {
+        transition: none;
+    }
+
+    .hero-visual:hover .hero-bingkai {
+        transform: rotate(-2deg);
+    }
+
+    .hero-ulasan,
+    .hero-statistik {
+        animation: none;
     }
 }

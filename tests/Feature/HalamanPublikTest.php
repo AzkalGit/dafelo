@@ -12,12 +12,13 @@ class HalamanPublikTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_beranda_menampilkan_tiga_varian_rating_tertinggi(): void
+    public function test_beranda_menampilkan_empat_varian_rating_tertinggi(): void
     {
         Variant::factory()->create(['name' => 'Alfa', 'slug' => 'alfa', 'rating' => 5.0]);
         Variant::factory()->create(['name' => 'Bravo', 'slug' => 'bravo', 'rating' => 4.0]);
         Variant::factory()->create(['name' => 'Charlie', 'slug' => 'charlie', 'rating' => 3.0]);
-        Variant::factory()->create(['name' => 'Delta', 'slug' => 'delta', 'rating' => 2.0]);
+        Variant::factory()->create(['name' => 'Delta', 'slug' => 'delta', 'rating' => 2.5]);
+        Variant::factory()->create(['name' => 'Echo', 'slug' => 'echo', 'rating' => 2.0]);
 
         $respons = $this->get(route('home'));
 
@@ -25,7 +26,8 @@ class HalamanPublikTest extends TestCase
         $respons->assertSee('Alfa');
         $respons->assertSee('Bravo');
         $respons->assertSee('Charlie');
-        $respons->assertDontSee('Delta');
+        $respons->assertSee('Delta');
+        $respons->assertDontSee('Echo');
     }
 
     public function test_menu_hanya_menampilkan_varian_aktif(): void
