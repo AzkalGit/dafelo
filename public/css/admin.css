@@ -1,0 +1,333 @@
+/* ---------- Kerangka admin ---------- */
+
+.admin-bar {
+    background: #fff;
+    border-bottom: 3px solid var(--kuning);
+}
+
+.admin-bar-isi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.admin-menu {
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    width: 100%;
+}
+
+.admin-keluar {
+    margin: 0 0 0 auto;
+}
+
+.admin-isi {
+    flex: 1;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+.baris-judul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.admin-judul {
+    margin: 0;
+    font-family: var(--font-judul);
+    font-size: 1.5rem;
+    color: var(--hijau-tua);
+}
+
+.notifikasi {
+    margin: 0 0 1rem;
+    padding: 0.7rem 1rem;
+    background: var(--hijau-100);
+    color: var(--hijau-tua);
+    font-weight: 600;
+    border: 1px solid var(--hijau-muda);
+    border-radius: 0.6rem;
+}
+
+/* ---------- Kartu statistik ---------- */
+
+.kartu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.kartu-statistik {
+    padding: 1rem 1.1rem;
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-top: 4px solid var(--kuning);
+    border-radius: 0.8rem;
+}
+
+.kartu-label {
+    margin: 0;
+    color: var(--abu-500);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.kartu-nilai {
+    margin: 0.2rem 0;
+    font-family: var(--font-judul);
+    font-size: 1.9rem;
+    color: var(--hijau-tua);
+}
+
+.kartu-catatan {
+    margin: 0;
+    color: var(--abu-500);
+    font-size: 0.85rem;
+}
+
+/* ---------- Panel dan tabel ---------- */
+
+.panel-admin {
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 0.8rem;
+}
+
+.panel-judul {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-judul);
+    font-size: 1.1rem;
+    color: var(--abu-800);
+}
+
+.kosong {
+    margin: 0;
+    color: var(--abu-500);
+}
+
+.tabel-gulir {
+    overflow-x: auto;
+}
+
+.tabel-admin {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.tabel-admin th,
+.tabel-admin td {
+    padding: 0.6rem 0.7rem;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--garis);
+}
+
+.tabel-admin th {
+    background: var(--kuning-100);
+    color: var(--abu-800);
+    font-size: 0.85rem;
+}
+
+.daftar-harga {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.gambar-mini,
+.gambar-kosong {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+}
+
+.gambar-mini {
+    display: block;
+    object-fit: cover;
+}
+
+.gambar-kosong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--kuning-100);
+    color: var(--abu-500);
+}
+
+.lencana {
+    display: inline-block;
+    padding: 0.15rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+.lencana-aktif,
+.lencana-tampil {
+    background: var(--hijau-muda);
+    color: var(--hijau-tua);
+}
+
+.lencana-nonaktif,
+.lencana-sembunyi {
+    background: var(--kuning-muda);
+    color: var(--abu-800);
+}
+
+/* ---------- Tombol tambahan ---------- */
+
+a.tombol-garis {
+    display: inline-block;
+    text-decoration: none;
+}
+
+button.tombol-utama,
+button.tombol-garis,
+.tombol-bahaya {
+    font-family: var(--font-isi);
+    font-size: 0.95rem;
+}
+
+.tombol-bahaya {
+    padding: 0.5rem 1.1rem;
+    background: transparent;
+    color: #a12525;
+    font-weight: 700;
+    border: 2px solid #c53b3b;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.tombol-bahaya:hover {
+    background: #fbe3e3;
+}
+
+.aksi-baris {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.aksi-baris form {
+    margin: 0;
+}
+
+/* ---------- Formulir ---------- */
+
+.formulir-admin {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 0.8rem;
+}
+
+.kolom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.kolom-label {
+    font-weight: 700;
+    color: var(--abu-800);
+}
+
+.kolom-input {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    font-family: var(--font-isi);
+    font-size: 1rem;
+    color: var(--teks);
+    background: var(--latar);
+    border: 1px solid var(--garis);
+    border-radius: 0.5rem;
+}
+
+.kolom-input:focus {
+    outline: 2px solid var(--hijau);
+    outline-offset: 1px;
+}
+
+.kolom-bantu {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--abu-500);
+}
+
+.galat {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #a12525;
+}
+
+.kolom-harga {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.gambar-pratinjau {
+    max-width: 12rem;
+    border: 1px solid var(--garis);
+    border-radius: 0.6rem;
+}
+
+.aksi-formulir {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ---------- Responsif ---------- */
+
+@media (min-width: 600px) {
+    .kartu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .kolom-harga {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .admin-menu {
+        order: 0;
+        width: auto;
+        margin-left: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .kartu-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tombol-bahaya {
+        transition: none;
+    }
+}
