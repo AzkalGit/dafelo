@@ -54,7 +54,7 @@
                                 <td>
                                     <div class="aksi-baris">
                                         <a href="{{ route('admin.varian.edit', $varian) }}" class="tombol-garis">Ubah</a>
-                                        <form method="POST" action="{{ route('admin.varian.destroy', $varian) }}" onsubmit="return confirm('Hapus varian {{ $varian->name }} beserta semua ulasannya?')">
+                                            <form method="POST" action="{{ route('admin.varian.destroy', $varian) }}" onsubmit="return confirm('Hapus varian ini beserta semua ulasannya?')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="tombol-bahaya">Hapus</button>
