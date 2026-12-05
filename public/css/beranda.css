@@ -286,3 +286,72 @@
         animation: none;
     }
 }
+
+/* Hero berlatar foto (cabang desain-foto) */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 85, 45, 0.92) 0%,
+            rgba(7, 85, 45, 0.78) 38%,
+            rgba(7, 85, 45, 0.2) 72%,
+            rgba(7, 85, 45, 0) 100%
+        ),
+        url("../images/hero-dafelo.webp") center 55% / cover no-repeat;
+    filter: blur(2px);
+}
+
+.hero-isi {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-visual {
+    position: relative;
+    min-height: 19rem;
+}
+
+.hero-bingkai {
+    display: none;
+}
+
+.hero-ulasan {
+    top: 1rem;
+    right: 0;
+}
+
+.hero-statistik {
+    left: auto;
+    right: 11rem;
+    bottom: 1rem;
+}
+
+/* Kembalikan bingkai dan kartu, latar foto dibuat lebih redup */
+.hero::before {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 85, 45, 0.94) 0%,
+            rgba(7, 85, 45, 0.82) 30%,
+            rgba(7, 85, 45, 0.6) 60%
+        ),
+        url("../images/hero-dafelo.webp") center 55% / cover no-repeat;
+}
+
+.hero-bingkai {
+    display: block;
+}
+
+.hero-ulasan {
+    top: -1.5rem;
+    right: -1.25rem;
+}
+
+.hero-statistik {
+    left: -1.5rem;
+    right: auto;
+    bottom: 3.5rem;
+}
