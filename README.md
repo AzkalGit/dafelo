@@ -1,58 +1,141 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Dafélo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website review produk **Dafélo**, minuman mango yogurt. Pengunjung dapat melihat menu, membaca ulasan, dan (setelah login) menulis ulasan beserta rating. Admin mengelola varian produk dan memoderasi ulasan.
 
-## About Laravel
+Proyek ini dibuat untuk tugas UAS mata kuliah **Pemrograman Berbasis Web**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+> Tidak ada fitur pemesanan atau pembayaran. Fokus website ini adalah ulasan produk.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Produk
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Empat rasa dalam tiga kemasan:
 
-## Learning Laravel
+| Rasa | Kemasan |
+|------|---------|
+| Original (mangga + yogurt) | P (Pouch) |
+| Green Tea | S (Small) |
+| Coconut | L (Large) |
+| Tea | |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+> Harga, deskripsi, dan ulasan di seeder adalah **data contoh** untuk keperluan demo, bukan data resmi.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Fitur
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**Pengunjung (tamu)**
+- Beranda dengan varian unggulan, ulasan terbaru, dan statistik rating
+- Menu varian dan halaman detail (pilihan kemasan P/S/L, gambar dan harga berganti)
+- Membaca ulasan setiap varian
+- Halaman Tentang dan Kontak
+- Daftar dan login
 
-## Agentic Development
+**Pengguna terdaftar**
+- Menulis ulasan (rating 1–5 dan komentar), satu ulasan per varian
+- Mengedit dan menghapus ulasan sendiri
+- Halaman Ulasan Saya
+- Mengedit profil
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+**Admin**
+- Dashboard (jumlah data dan ulasan terbaru)
+- CRUD varian, termasuk unggah gambar dan pengaturan status aktif/nonaktif
+- Moderasi ulasan: sembunyikan, tampilkan, hapus, dengan filter status
+- Admin tidak dapat menulis ulasan
+
+Aturan penting:
+- Rating varian adalah rata-rata ulasan berstatus tampil dan dihitung ulang otomatis.
+- Ulasan yang disembunyikan tidak tampil di detail varian dan tidak dihitung ke rating.
+- Varian nonaktif tidak tampil untuk publik dan tidak dapat diulas.
+- Menghapus varian ikut menghapus ulasannya.
+
+## Teknologi
+
+- PHP 8.4, Laravel, Laravel Breeze (Blade + Alpine.js)
+- MariaDB (pengembangan), SQLite memori (pengujian)
+- Tailwind CSS v3 dan Vite (untuk halaman bawaan Breeze)
+- CSS buatan sendiri di `public/css/` untuk seluruh halaman Dafélo
+- Grafik dan ikon berupa SVG, tanpa paket JavaScript tambahan
+
+## Instalasi
+
+Prasyarat: PHP 8.4, Composer, Node.js dan npm, serta MariaDB/MySQL.
 
 ```bash
-composer require laravel/boost --dev
+git clone https://github.com/AzkalGit/dafelo.git
+cd dafelo
 
-php artisan boost:install
+composer install
+npm install
+
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buat database kosong, lalu sesuaikan `.env`:
 
-## Contributing
+```env
+DB_CONNECTION=mariadb
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=dafelo
+DB_USERNAME=dafelo_user
+DB_PASSWORD=isi_kata_sandi_anda
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Migrasi, data contoh, dan tautan penyimpanan gambar:
 
-## Code of Conduct
+```bash
+php artisan migrate --seed
+php artisan storage:link
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Jalankan aplikasi di dua terminal:
 
-## Security Vulnerabilities
+```bash
+# terminal 1
+npm run dev
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# terminal 2
+php artisan serve
+```
 
-## License
+Buka `http://127.0.0.1:8000`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Akun contoh
+
+Seeder membuat satu akun admin dan beberapa akun pengguna untuk demo lokal. Email dan kata sandinya dapat dilihat di `database/seeders/DatabaseSeeder.php`. Akun ini hanya untuk lingkungan lokal, jangan dipakai di server publik.
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+Pengujian otomatis memakai SQLite memori dan mencakup autentikasi, peran dan otorisasi, ulasan, CRUD varian, moderasi, serta tampilan halaman.
+
+## Struktur singkat
+
+```
+app/
+  Http/Controllers/        controller publik
+  Http/Controllers/Admin/  controller panel admin
+  Http/Requests/           validasi (FormRequest)
+  Models/                  User, Variant, Review
+  Policies/                otorisasi per model
+database/
+  migrations/ seeders/     skema, data contoh, gambar varian
+public/css/                dafelo.css, beranda.css, menu.css, detail.css, ...
+resources/views/           halaman Blade (publik, auth, admin)
+routes/web.php             seluruh rute
+tests/Feature/             pengujian
+```
+
+## Tim
+
+| Nama | Peran |
+|------|-------|
+| [M. Azkal Azkia] | Pengembangan web |
+| [Hilma Nabila] | [Laporan dan tester] |
+| [M. Dwi Furqan] | [Pemimpin dan ide konsep] |
+
+## Lisensi
+
+Proyek ini dibuat untuk keperluan akademik.
