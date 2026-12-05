@@ -301,7 +301,7 @@
             rgba(7, 85, 45, 0) 100%
         ),
         url("../images/hero-dafelo.webp") center 55% / cover no-repeat;
-    filter: blur(3px);
+    filter: blur(2px);
 }
 
 .hero-isi {
@@ -327,4 +327,31 @@
     left: auto;
     right: 11rem;
     bottom: 1rem;
+}
+
+/* Kembalikan bingkai dan kartu, latar foto dibuat lebih redup */
+.hero::before {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 85, 45, 0.94) 0%,
+            rgba(7, 85, 45, 0.82) 30%,
+            rgba(7, 85, 45, 0.6) 60%
+        ),
+        url("../images/hero-dafelo.webp") center 55% / cover no-repeat;
+}
+
+.hero-bingkai {
+    display: block;
+}
+
+.hero-ulasan {
+    top: -1.5rem;
+    right: -1.25rem;
+}
+
+.hero-statistik {
+    left: -1.5rem;
+    right: auto;
+    bottom: 3.5rem;
 }
